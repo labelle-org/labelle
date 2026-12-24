@@ -23,6 +23,7 @@ dependencies = [
     "PyQt6",
     "darkdetect",
     "typer>=0.16.0",
+    "khatt>=0.20,<1; python_version >= '3.11'",
 ]
 classifiers = [
     "Operating System :: POSIX :: Linux",
