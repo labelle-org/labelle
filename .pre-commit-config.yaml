@@ -43,6 +43,7 @@ repos:
     # <https://github.com/maresb/pyqt6-without-qt>
     - pyqt6-without-qt
     - typer
+    - khatt
     - types-pillow
     - types-cffi
     - types-pygments
