@@ -198,6 +198,17 @@ def test_picture_render_engine(request, image_diff):
     verify_image(request, image_diff, image)
 
 
+def test_picture_render_engine_transparent_background(tmp_path):
+    path = tmp_path / "label.png"
+    picture = PIL.Image.new("RGBA", (2, 1), (0, 0, 0, 0))
+    picture.putpixel((1, 0), (0, 0, 0, 255))
+    picture.save(path)
+
+    image = PictureRenderEngine(path).render(RENDER_CONTEXT)
+
+    assert image.getbbox() == (1, 0, 2, 1)
+
+
 def test_picture_render_engine_bad_path():
     with pytest.raises(PicturePathDoesNotExist) as exc_info:
         PictureRenderEngine(picture_path="non_existent.png")
