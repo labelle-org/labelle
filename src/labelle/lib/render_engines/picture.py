@@ -37,6 +37,11 @@ class PictureRenderEngine(RenderEngine):
         height_px = context.height_px
         try:
             with Image.open(self.picture_path) as img:
+                if img.has_transparency_data:
+                    # White becomes unprinted tape after inversion.
+                    background = Image.new("RGBA", img.size, "white")
+                    img = Image.alpha_composite(background, img.convert("RGBA"))
+
                 if img.height > height_px:
                     ratio = height_px / img.height
                     img = img.resize((math.ceil(img.width * ratio), height_px))
